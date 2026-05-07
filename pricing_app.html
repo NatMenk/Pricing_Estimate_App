@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head><title>Pricing Web Application</title>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+      <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+      <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+      <link rel="stylesheet" href="styles.css">
+      <link href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
+<script src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
+
+      <script type="text/javascript" src="calcs.js"></script>
+  </head>
+  <body>
+
+<!--Per User Software table -->
+
+<div id="dvContainer" class="container mt-4">
+  <br> </br>
+   
+
+ 
+<div class="form-check">
+<label class="form-check-label">
+  <input type="radio" class="form-check-input" name="optPerUserorSite" value="1" checked >CoreApp Software Per User
+</label>
+</div>
+
+<div class="form-check">
+<label class="form-check-label">
+  <input type="radio" class="form-check-input" name="optPerUserorSite" value="2">CoreApp Software Site Licence
+</label>
+</div>
+
+<!-- CoreApp Software Licence Per User Table -->
+<br></br>
+<div>
+<table class="table table" id="PerUserPricingTable" style= "width:100%;">
+   <h3>CORE APP</h3>
+     <thead>
+       <tr>
+       <th style="width:28%">Licence per User</th>
+       <th style="text-align: right; width:35%"></th>
+       <th style= "text-align: right; width:10%;" >Total</th></tr>
+       <tr>
+       <th style="width:28%">
+         <div class="form-check">
+           <label class="form-check-label">
+             <input type="radio" class="form-check-input" name="optIndustry" value="1">Finance
+           </label>
+         </div>
+
+         <div class="form-check">
+           <label class="form-check-label">
+             <input type="radio" class="form-check-input" name="optIndustry" value="6">Energy
+           </label>
+         </div>
+
+         <div class="form-check">
+           <label class="form-check-label">
+             <input type="radio" class="form-check-input" name="optIndustry" value="3">Government
+           </label>
+         </div>
+       </th>
+
+       <th style="text-align: right; width:35%"></th>
+       <th style= "text-align: right; width:10%;" ></th>
+       </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">CoreApp Software Licence</th>
+      <td style="text-align: right;" width='450px'>
+        <div style = "padding-right: 30px;">
+        Number of Users <input type="number" value="0" class="qty" id="number_of_users"/>
+      </div>
+      </td>
+      <td style= "text-align: right;"><div>
+        <span>$</span><span id="price_licence">0</span>
+      </div>
+     </td>
+    </tr>
+    <tr>
+      <th scope="row">Geo Viewer</th>
+      <td><div class="form-check">
+        <input class="form-check-input"  type="checkbox" value="100000" id="CheckboxGeoViewer">
+      </div></td>     
+      <td style= "text-align: right;"><div>
+        <span>$</span><span id="price_geo_viewer">0</span>
+      </div>
+     </td>
+    </tr>
+    <tr>
+      <th scope="row"><i>Custom Discount<i></th>
+
+      <td style='text-align: left'>
+        <div style = "padding-right: 30px;">
+            <span><i>%</i> </span><input type="number" value="0" id="Custom_Discount"/>
+          </div>
+      </td>
+      <td><div style= "text-align: right;">
+        <i><span id="dollar_sign_price_custom_discount">$</span><span id="price_Custom_Discount">0</span></i>
+      </div>
+     </td>
+    </tr>
+    <tr>
+      <th scope="row">Single Year Subscription</th>
+
+      <td></td>
+      <td><div style= "text-align: right;">
+        <span>$</span><span id="price_SingleYearSubscription">0</span>
+      </div>
+    </td>
+    </tr>
+    <tr>
+      <th scope="row">
+            <i>Multi Year Discount</i>
+            </th>
+      <td align='right'>
+          <div style = "padding-right: 30px;">
+          <span><i>%</i> </span><input type="number" value="0" id="MultiYearDiscountEvaSoftware_discount"/>
+        </div>
+      </td>
+      <td><div style= "text-align: right;">
+        <i><span id="dollar_sign_price_multi_year_discount">$</span><span id="price_MultiYearDiscountEvaSoftware">0</span></i>
+        </div>
+      </td>
+    </tr>
+    <tr class="no-bottom-border">
+      <td scope="row"><i2>CoreApp Annual Total<i2></td>
+      <td></td>
+      <td><div style= "text-align: right;">
+      <i2>$</i2><i2 id="TotalEvaSoftwareComponentCost">0</i2>
+      </div>
+    </td>
+    </tr>
+  </tbody>
+</table>
+
+
+<br>
+ </br>
+
+<!-- Site Licence Table should be on top of the other and invisible-->
+
+<div>
+<table class="table table" id="SiteLicencePricingTable" style= "width:100%;">
+  <thead>
+    <tr>
+      <th style="width:30%">Site Licence</th>
+      <th scope="col"></th>
+      <th style="width:70%"></th>
+      <th style= "text-align: right; width:10%;" >Total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <div>
+        <div id="industryRadioButtons" class ="col col-lg-2 mediumWidth">
+        <div class="form-check">
+          <label class="form-check-label">
+            <input type="radio" class="form-check-input" name="optIndustry" value="1">Finance
+          </label>
+        </div>
+        <div class="form-check">
+          <label class="form-check-label">
+            <input type="radio" class="form-check-input" name="optIndustry" value="2">E&P
+          </label>
+        </div>
+        <div class="form-check">
+          <label class="form-check-label">
+            <input type="radio" class="form-check-input" name="optIndustry" value="3">Government
+          </label>
+        </div>
+
+        <div class="form-check">
+          <label class="form-check-label">
+            <input type="radio" class="form-check-input" name="optIndustry" value="4">Service Co
+          </label>
+        </div>
+        <div class="form-check">
+          <label class="form-check-label">
+            <input type="radio" class="form-check-input" name="optIndustry" value="5">Midstream
+          </label>
+        </div>
+        </div>
+</td>
+        <!--Radio buttons for finance -->
+
+        <td id="financeCompanySize">
+          <div id="financeSRadioButtons" class="hidden" >
+            <div class="form-check">
+              <label class="form-check-label">
+                <input type="radio" class="form-check-input" name="optBusinessSize" id="businessSize" value="1">Small
+              </label>
+            </div>
+            <div class="form-check">
+              <label class="form-check-label">
+                <input type="radio" class="form-check-input" name="optBusinessSize" id="businessSize" value="2">Medium
+              </label>
+            </div>
+            <div class="form-check">
+              <label class="form-check-label">
+                <input type="radio" class="form-check-input" name="optBusinessSize" id="businessSize" value="3">Large
+              </label>
+            </div>
+          </div>
+        </td>
+        <!--Creating input boxes for input values 
+        Level	BOE/D	 Site License Price 
+0 - 20,000	$50,000
+20,000 - 30,000	$75,000
+30,000 - 40,000	$100,000
+40,000 - 50,000	$125,000
+50,000 - 75,000	$140,000
+75,000 - 100,000	$155,000
+100,000 - 125,000	$170,000
+125,000 - 150,000	$185,000
+150,000 - 200,000	$195,000
+>200,000 -$205,000  
+        -->
+        <td id="EandPParameters">
+          <div style="height:120px; padding-left:20px;" id= "OilGasOption">
+          <div id= "OilGasNGLBoxes" class="col col-lg-1 mediumWidth hidden">
+            <div class="col col-lg-2 preference">
+             <!--<span>Oil in bbl/d </span> -->
+             <label for="bbld" style="width:200px;">Oil in bbl/d</label>
+             <input type="OilGasNglInput" class ="smallerinput" value="0" id="Oil_in_bbld" name="bbld"/>
+            </div>
+           <div class="col col-lg-2 preference">
+
+              <label for="NGL_in_bbld" style="width:200px;">NGL in bbl/d</label>
+              <input type="OilGasNglInput" class ="smallerinput" value="0" id="NGL_in_bbld" name="NGL_in_bbld"/>
+            </div>
+            <div class="col col-lg-2 preference">
+                 <label for="Gas_in_Mcfd" style="width:200px;">Gas in Mcf/d</label>
+               <input  type="OilGasNglInput" class ="smallerinput" value="0" id="Gas_in_Mcfd" name="Gas_in_Mcfd"/>
+             </div>
+          </div>
+
+        <!--BOE Scale radio buttons -->
+
+          <div id="BOERatioRadioButtons" class ="hidden form-check" style="position:relative; left:350px; top:-105px; width:200px;">
+              <div class="form-check disabled">
+                <label class="form-check-label">
+                <input type="radio" class="form-check-input" name="optBOE" value="6" checked>6:1 Ratio
+              </label>
+            </div>
+            <div class="form-check disabled">
+              <label class="form-check-label">
+                <input type="radio" class="form-check-input" name="optBOE" value="10" >10:1 Ratio
+              </label>
+            </div>
+            <div class="form-check disabled">
+              <label class="form-check-label">
+                <input type="radio" class="form-check-input" name="optBOE" value="20" >20:1 Ratio
+              </label>
+            </div>
+          </div>
+
+          </div>
+          <div style="padding-left:25px;" id="BOEratiocalc" class="hidden">
+          <span>boe/d: &nbsp</span><strong><span id="boe_ratio"></span></strong>
+        </div>
+        </td>
+
+        <td>
+          <div style= "text-align: right;">
+          <span>$</span><span id="price_site_licence">0</span>
+        </div>
+       </td>
+    </tr>
+    <th scope="row">Geo Viewer</th>
+    <td></td>
+    <td><div class="form-check">
+      <input class="form-check-input"  type="checkbox" value="100000" id="CheckboxGeoViewer_SiteLicence">
+    </div></td>     
+    <td style= "text-align: right;"><div>
+      <span>$</span><span id="price_geo_viewer_SiteLicence">0</span>
+    </div>
+   </td>
+
+    <tr>
+      <th scope="row"><i>Custom Discount<i></th>
+      <td></td>
+      <td align='right'>
+        <div style = "padding-right: 30px;">
+            <span><i>%</i> </span><input type="number" value="0" id="Custom_Discount_Site_Licence"/>
+          </div>
+      </td>
+      <td><div style= "text-align: right;">
+        <i><span id="dollar_sign_price_custom_discount_site_licence">$</span><span id="price_Custom_Discount_site_licence">0</span></i>
+      </div>
+     </td>
+    </tr>
+    <tr>
+      <th scope="row">Single Year Subscription</th>
+      <td></td>
+      <td></td>
+      <td><div style= "text-align: right;">
+        <span>$</span><span id="price_SingleYearSubscription_site_licence">0</span>
+      </div>
+    </td>
+    </tr>
+    <tr>
+      <th scope="row">
+            <i>Multi Year Discount</i>
+      </th>
+      <td></td>
+      <td align='right'>
+          <div style = "padding-right: 30px;">
+          <span><i>%</i> </span><input type="number" value="0" id="MultiYearDiscountEvaSoftware_discountSiteLicence"/>
+        </div>
+      </td>
+
+
+      <td><div style= "text-align: right;">
+        <i><span id="dollar_sign_price_multi_year_discount_site_licence">$</span><span id="price_MultiYearDiscountEvaSoftwareSiteLicence">0</span></i>
+
+      </div>
+      </td>
+    </tr>
+    <tr class="no-bottom-border">
+      <td scope="row"><i2>CoreApp Annual Total</i2></td>
+      <td></td>
+      <td></td>
+      <td><div style= "text-align: right;">
+      <i2>$</i2><i2 id="TotalEvaSoftwareComponentCostSiteLicence">0</i2>
+      </div>
+    </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<br> </br>
+
+
+
+<!--Creating boe/d slider for DataProvider Research data pack discounts depending onthe production rate
+0 - 50%
+0 - 5,000 - 40%
+5,000 - 10,000 - 30%
+10,000 - 15,0000 - 20%
+15,000 - 20,000 - 10%
+> 20,000 - 0% -->
+
+
+<div class="slidecontainer">
+  <i7>Suggested discount based on production rate <i8><span id="boeSuggestedDiscount">0</span><span id="boeSuggestedDiscountPercentSign">%</span></i8></i7>
+   <input type="range" min="0" max="100" value="0" class="slider" id="discountRange"> 
+   <h2><span id="boeDiscountValue">0</span><span id="boeDiscountPercentSign">%</span></h2>  
+</div>
+
+<br> </br>
+
+   <!-- DataProvider Reserach Data Modules Table -->
+
+   <h3>DATAPROVIDER RESEARCH</h3>
+
+   <table class="table table" style= "width:100%;">
+  <thead>
+    <tr>
+      <th style="width:12%;" scope="col">Resource Play</th>
+      <th style="width:3%;">Base</th>
+      <th style="width:3%;">Cost</th>
+      <th style="width:5%;">Structures</th>
+      <th style="width:3%;">Cost</th>
+      <th style="width:5%;">Models</th>
+      <th style="width:3%;">Cost</th>
+      <th style="width:3%;">Subtotal</th>
+      <th style= "width:5%;">Discount %</th>
+      <th style="width:5%;">Discount $</th>
+      <th style= "text-align: right; width:2%;">Total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+      <label class="form-check-label" for="CheckedMontney">
+        Montney
+      </label>
+      <br>
+      
+      <label class="form-check-label" for="CheckedDuvernay">
+        Duvernay
+      </label>
+      <br>
+      <label class="form-check-label" for="CheckedCardium">
+        Cardium
+      </label>
+      <br>
+      <label class="form-check-label" for="CheckedViking">
+        Viking
+      </label>
+      <br>
+      <label class="form-check-label" for="CheckedCANBakken">
+        CAN Bakken
+      </label>
+      <br>
+          <!--we renamed Spirit River as Deep Basin Cretaceous but I have only changed the label, not ids for it-->
+      <label class="form-check-label" for="CheckedDeepBasinCretaceous">
+        DB Cretaceous
+      </label>
+       
+      <br>
+      <label class="form-check-label" for="CheckedClearwater">
+        Clearwater
+      </label>
+      <br>
+
+       <label class="form-check-label" for="CheckedSAGD">
+        SAGD
+      </label>
+      <br>
+      <label class="form-check-label" for="CheckedVertical">
+        Vertical Wells
+      </label>
+      <br>
+      <label class="form-check-label" for="CheckedMississippian">
+        Mississippian
+      </label>
+      <br>
+      <label class="form-check-label" for="CheckedCharlieLake">
+        Charlie Lake
+      </label>
+      
+      <br>
+      <label class="form-check-label" for="CheckedSouthWestSaskatchewan">
+        South-West SK
+      </label>
+      <br>
+      <label class="form-check-label" for="CheckedLloydOil">
+        Lloyd Oil
+      </label>
+      <br>
+      <label class="form-check-label" for="CheckedPalliserOil">
+        Palliser Oil
+      </label>
+      <br> 
+      <!--<label class="form-check-label" for="CheckedDevonian">
+        Devonian
+      </label>-->
+          <label class="form-check-label" for="CheckedShaunovan">
+        Shaunovan
+      </label>
+      <br>
+      <label class="form-check-label" for="CheckedDunvegan">
+        Dunvegan
+      </label>
+      <br>
+         <label class="form-check-label" for="CheckedHRLiard">
+        HR/Liard
+      </label>
+     
+      
+      
+      
+      
+      
+     <!--  <br>
+     <label class="form-check-label" for="CheckedCustomField">
+        Custom Resource Play
+      </label> -->
+
+
+<!-- Paste in here -->
+    <td>
+      <div class="form-check">
+        <input class="form-check-input"  type="checkbox" value="145000" id="CheckedMontney">
+      </div>
+            <div class="form-check">
+        <input class="form-check-input"  type="checkbox" value="75000" id="CheckedDuvernay">
+      </div>
+      <div class="form-check">
+        <input class="form-check-input"  type="checkbox" value="45000" id="CheckedCardium">
+      </div>
+      <div class="form-check">
+        <input class="form-check-input"  type="checkbox" value="45000"id="CheckedViking">
+      </div>
+      <div class="form-check">
+        <input class="form-check-input"  type="checkbox" value="40000" id="CheckedCANBakken">
+      </div>
+      <div class="form-check">
+        <input class="form-check-input"  type="checkbox" value="35000" id="CheckedDeepBasinCretaceous" >
+      </div>
+              <div class="form-check">
+          <input class="form-check-input"  type="checkbox" value="35000" id="CheckedClearwater">
+      </div>
+      <div class="form-check">
+        <input class="form-check-input"  type="checkbox" value="60000" id="CheckedSAGD">
+      </div>
+      <div class="form-check">
+        <input class="form-check-input"  type="checkbox" value="55000" id="CheckedVertical">
+      </div>
+             <div class="form-check">
+        <input class="form-check-input"  type="checkbox" value="50000" id="CheckedMississippian">
+      </div>   
+      <div class="form-check">
+        <input class="form-check-input"  type="checkbox" value="20000" id="CheckedCharlieLake">
+    </div>
+          <input class="form-check-input"  type="checkbox" value="20000" id="CheckedSouthWestSaskatchewan">
+    </div>
+    <div class="form-check">
+      <input class="form-check-input"  type="checkbox" value="45000" id="CheckedLloydOil">
+    </div>
+    <div class="form-check">
+      <input class="form-check-input"  type="checkbox" value="30000" id="CheckedPalliserOil">
+    </div>
+    <!--<div class="form-check">
+      <input class="form-check-input"  type="checkbox" value="20000" id="CheckedDevonian">
+    </div>-->
+    <div class="form-check">
+      <input class="form-check-input"  type="checkbox" value="15000" id="CheckedShaunovan">
+    </div>
+    <div class="form-check">
+      <input class="form-check-input"  type="checkbox" value="7500" id="CheckedDunvegan">
+    </div>
+    
+    <div class="form-check">
+      <input class="form-check-input"  type="checkbox" value="5000" id="CheckedHRLiard">
+    </div>  
+                
+                    
+           <!-- <div class="form-check">
+        <input class="form-check-input"  type="checkbox" value="80000" id="CheckedCustomField">
+      </div> -->
+      </td>
+
+<!--Paste price for base modules here -->
+
+    <td>
+      <label class="form-check-label hidden" for="CheckedMontney" id="CheckedMontneyPrice">
+        $145,000
+      </label>
+              <br>
+      <label class="form-check-label hidden" for="CheckedDuvernay" id="CheckedDuvernayPrice">
+       $75,000
+      </label>
+      <br>
+      <label class="form-check-label hidden" for="CheckedCardium" id="CheckedCardiumPrice">
+        $45,000
+        </label>
+        <br>
+        <label class="form-check-label hidden" for="CheckedViking" id="CheckedVikingPrice">
+          $45,000
+         </label>
+      <br>
+      <label class="form-check-label hidden" for="CheckedCANBakken" id="CheckedCANBakkenPrice">
+        $40,000
+        </label>
+        <br>
+        <label class="form-check-label hidden" for="CheckedDeepBasinCretaceous" id="CheckedDeepBasinCretaceousPrice">
+          $35,000
+          </label>
+          <br>
+          <label class="form-check-label hidden" for="CheckedClearwater" id="CheckedClearwaterPrice">
+            $35,000
+            </label>
+            <br>
+      <label class="form-check-label hidden" for="CheckedSAGD" id="CheckedSAGDPrice">
+        $60,000
+        </label>
+         <br>
+         <label class="form-check-label hidden" for="CheckedVertical" id="CheckedVerticalPrice">
+          $55,000
+          </label>
+           <br>
+            <label class="form-check-label hidden" for="CheckedMississippian" id="CheckedMississippianPrice">
+              $50,000
+              </label>
+              <br>
+              <label class="form-check-label hidden" for="CheckedCharlieLake" id="CheckedCharlieLakePrice">
+                $20,000
+                </label>
+                <br>
+                
+                  <label class="form-check-label hidden" for="CheckedSouthWestSaskatchewan" id="CheckedSouthWestSaskatchewanPrice">
+                    $20,000
+                    </label> 
+                    <br>
+                    <label class="form-check-label hidden" for="CheckedLloydOil" id="CheckedLloydOilPrice">
+                      $45,000
+                      </label>
+                        <br>
+                        <label class="form-check-label hidden" for="CheckedPalliserOil" id="CheckedPalliserOilPrice">
+                          $30,000
+                          </label>
+                          <br>
+                       <!-- <label class="form-check-label hidden" for="CheckedDevonian" id="CheckedDevonianPrice">
+                          $20,000
+                          </label>-->
+                           <label class="form-check-label hidden" for="CheckedShaunovan" id="CheckedShaunovanPrice">
+                            $15,000
+                            </label>
+                            <br>
+                            <label class="form-check-label hidden" for="CheckedDunvegan" id="CheckedDunveganPrice">
+                              $7,500
+                              </label>
+                              <br>
+                                <label class="form-check-label hidden" for="CheckedHR/Liard" id="CheckedHRLiardPrice">
+                                  $5,000
+                                  </label>     
+                                               
+    <!-- <br>
+    <label class="form-check-label hidden" for="CheckedCustomField" id="CheckedCustomFieldPrice">
+    $80,000
+    </label> -->
+    </td>
+
+
+
+<!-- Paste Checkmarks for  geo structures here -->
+    <td>
+      <div class="form-check">
+      <input class="form-check-input" type="checkbox" value="50000" id="CheckedMontney3d">
+      </div>
+           <div class="form-check">
+        <input class="form-check-input" type="checkbox" value="25000" id="CheckedDuvernay3d">
+        </div>
+          <div class="form-check">
+          <input class="form-check-input" type="checkbox" value="25000" id="CheckedCardium3d">
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" value="25000" id="CheckedViking3d">
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" value="25000" id="CheckedCANBakken3d">
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" value="25000" id="CheckedDeepBasinCretaceous3d">
+        </div>
+               <div class="form-check">
+          <input class="form-check-input" type="checkbox" value="25000" id="CheckedClearwater3d">
+        </div>
+        <div> &nbsp </div>
+        <div> &nbsp </div>
+        <div> &nbsp </div>
+             <div class="form-check">
+          <input class="form-check-input" type="checkbox" value="25000" id="CheckedCharlieLake3d">
+        </div>
+        <div> &nbsp </div>
+        <div> &nbsp </div>
+        
+       
+          <!-- <div> &nbsp </div>
+        <div> &nbsp </div>
+        <div> &nbsp </div>
+        <div> &nbsp </div>
+        <div> &nbsp </div>
+        <div class="form-check">
+        <input class="form-check-input" type="checkbox" value="20000" id="CheckedCustomField3d">
+        </div> -->
+    </td>
+
+    <!-- Paste Price Labels Here-->
+
+      <td>
+        <label class="form-check-label hidden" for="CheckedMontney3d" id="CheckedMontney3dPrice">
+         $50,000
+        </label>
+            <br>
+        <label class="form-check-label hidden" for="CheckedDuvernay3d" id="CheckedDuvernay3dPrice">
+          $25,000
+        </label>
+        <label class="form-check-label hidden" for="CheckedCardium3d" id="CheckedCardium3dPrice">
+          $25,000
+        </label>
+        <br>
+        <label class="form-check-label hidden" for="CheckedViking3d" id="CheckedViking3dPrice">
+          $25,000
+         </label>
+          <label class="form-check-label hidden" for="CheckedCANBakken3d" id="CheckedCANBakken3dPrice">
+          $25,000
+        </label>
+             <label class="form-check-label hidden" for="CheckedCharlieLake3d" id="CheckedDeepBasinCretaceous3dPrice">
+          $25,000
+        </label>
+        <label class="form-check-label hidden" for="CheckedClearwater3d" id="CheckedClearwater3dPrice">
+          $25,000
+        </label>
+        <div> &nbsp </div>
+        <div> &nbsp </div>
+              
+        <br>
+          <label class="form-check-label hidden" for="CheckedCharlieLake3d" id="CheckedCharlieLake3dPrice">
+          $25,000
+        </label>
+        <div> &nbsp </div>
+        <div> &nbsp </div>
+              
+        <div> &nbsp </div>
+        <div> &nbsp </div>
+        <div> &nbsp </div>
+        
+       <!--  <div> &nbsp </div>
+        <div> &nbsp </div>
+        <div> &nbsp </div>
+        <div> &nbsp </div>
+        <div> &nbsp </div> -->
+             <td>
+        <div class="form-check">
+          <input class="form-check-input"  type="checkbox" value="100000" id="CheckedMontneyPetroPhysics">
+        </div>
+             <div class="form-check">
+          <input class="form-check-input"  type="checkbox" value="50000" id="CheckedDuvernayPetroPhysics">
+        </div>
+        <div> &nbsp </div>
+        <div> &nbsp </div>
+        <div> &nbsp </div>
+        <div> &nbsp </div> 
+        <div class="form-check">
+          <input class="form-check-input"  type="checkbox" value="50000" id="CheckedClearwaterPetroPhysics">
+        </div>
+      </td>
+<td>
+  <label class="form-check-label hidden" for="CheckedMontneyPetroPhysics" id="CheckedMontneyPetroPhysicsPrice">
+    $100,000
+  </label>
+  <br>
+  <label class="form-check-label hidden" for="CheckedDuvernayPetroPhysics" id="CheckedDuvernayPetroPhysicsPrice">
+    $50,000
+  </label>
+  <div> &nbsp </div>
+        <div> &nbsp </div>
+        <div> &nbsp </div>
+        <div> &nbsp </div> 
+  <label class="form-check-label hidden" for="CheckedClearwaterPetroPhysics" id="CheckedClearwaterPetroPhysicsPrice">
+    $50,000
+  </label>
+</td>
+
+<td><div style= "text-align: right;">
+  <span>$</span><span id="MontneyBaseGeoSubtotalTotalPrice">0</span><br>
+  <span>$</span><span id="DuvernayBaseGeoSubtotalTotalPrice">0</span><br>
+  <span>$</span><span id="CardiumBaseGeoSubtotalTotalPrice">0</span><br>
+  <span>$</span><span id="VikingBaseGeoSubtotalTotalPrice">0</span><br>
+  <span>$</span><span id="CANBakkenBaseGeoSubtotalTotalPrice">0</span><br>
+  <span>$</span><span id="DeepBasinCretaceousBaseGeoSubtotalTotalPrice">0</span><br>
+  <span>$</span><span id="ClearwaterBaseGeoSubtotalTotalPrice">0</span><br>
+  <span>$</span><span id="SAGDBaseGeoSubtotalTotalPrice">0</span><br>
+  <span>$</span><span id="VerticalBaseGeoSubtotalTotalPrice">0</span><br>
+   <span>$</span><span id="MississippianBaseGeoSubtotalTotalPrice">0</span><br>
+  <span>$</span><span id="CharlieLakeBaseGeoSubtotalTotalPrice">0</span><br>
+  <span>$</span><span id="SouthWestSaskatchewanBaseGeoSubtotalTotalPrice">0</span><br>
+  <span>$</span><span id="LloydOilBaseGeoSubtotalTotalPrice">0</span><br>
+  <span>$</span><span id="PalliserOilBaseGeoSubtotalTotalPrice">0</span><br>
+  <!--<span>$</span><span id="DevonianBaseGeoSubtotalTotalPrice">0</span><br>-->
+  <span>$</span><span id="ShaunovanBaseGeoSubtotalTotalPrice">0</span><br>
+  <span>$</span><span id="DunveganBaseGeoSubtotalTotalPrice">0</span><br>
+  <span>$</span><span id="HRLiardBaseGeoSubtotalTotalPrice">0</span><br>   
+   
+   
+  
+  
+  <!--<span>$</span><span id="CustomFieldBaseGeoTotalPrice">0</span><br> -->
+  </div>
+<td>
+  <div style= "text-align: right;"><i>
+  <span></span><span id="MontneyBaseGeoTotalDiscountPercent">0</span>%</span><br>
+  <span></span></span><span id="DuvernayBaseGeoTotalDiscountPercent">0</span>%<br>
+  <span></span><span id="CardiumBaseGeoTotalDiscountPercent">0</span>%<br>
+  <span></span><span id="VikingBaseGeoTotalDiscountPercent">0</span>%<br>
+  <span></span><span id="CANBakkenBaseGeoTotalDiscountPercent">0</span>%<br>
+  <span></span><span id="DeepBasinCretaceousBaseGeoTotalDiscountPercent">0</span>%<br>
+  <span></span><span id="ClearwaterBaseGeoTotalDiscountPercent">0</span>%<br>
+  <span></span><span id="SAGDBaseGeoTotalDiscountPercent">0</span>%<br>
+  <span></span><span id="VerticalBaseGeoTotalDiscountPercent">0</span>%<br>
+  <span></span><span id="MississippianBaseGeoTotalDiscountPercent">0</span>%<br>
+  <span></span><span id="CharlieLakeBaseGeoTotalDiscountPercent">0</span>%<br>
+  <span></span><span id="SouthWestSaskatchewanBaseGeoTotalDiscountPercent">0</span>%<br>
+  <span></span><span id="LloydOilBaseGeoTotalDiscountPercent">0</span>%<br>
+  <span></span><span id="PalliserOilBaseGeoTotalDiscountPercent">0</span>%<br>
+  <!--<span></span><span id="DevonianBaseGeoTotalDiscountPercent">0</span>%<br>-->
+  <span></span><span id="ShaunovanBaseGeoTotalDiscountPercent">0</span>%<br>
+  <span></span><span id="DunveganBaseGeoTotalDiscountPercent">0</span>%<br>
+  <span></span><span id="HRLiardBaseGeoTotalDiscountPercent">0</span>%<br>
+
+ 
+ 
+  <!--<span>$</span><span id="CustomFieldBaseGeoTotalPrice">0</span><br> -->
+    </div></i>
+</td>
+<td>
+  <div style= "text-align: right;"><i>
+  <span>$</span><span id="MontneyBaseGeoTotalDiscountDollar">0</span><br>
+  <span>$</span><span id="DuvernayBaseGeoTotalDiscountDollar">0</span><br>
+  <span>$</span><span id="CardiumBaseGeoTotalDiscountDollar">0</span><br>
+  <span>$</span><span id="VikingBaseGeoTotalDiscountDollar">0</span><br>
+  <span>$</span><span id="CANBakkenBaseGeoTotalDiscountDollar">0</span><br>
+  <span>$</span><span id="DeepBasinCretaceousBaseGeoTotalDiscountDollar">0</span><br>
+  <span>$</span><span id="ClearwaterBaseGeoTotalDiscountDollar">0</span><br>
+  <span>$</span><span id="SAGDBaseGeoTotalDiscountDollar">0</span><br>
+  <span>$</span><span id="VerticalBaseGeoTotalDiscountDollar">0</span><br>
+  <span>$</span><span id="MississippianBaseGeoTotalDiscountDollar">0</span><br>
+  <span>$</span><span id="CharlieLakeBaseGeoTotalDiscountDollar">0</span><br>
+  <span>$</span><span id="SouthWestSaskatchewanBaseGeoTotalDiscountDollar">0</span><br>
+  <span>$</span><span id="LloydOilBaseGeoTotalDiscountDollar">0</span><br>
+  <span>$</span><span id="PalliserOilBaseGeoTotalDiscountDollar">0</span><br>
+  <!--<span>$</span><span id="DevonianBaseGeoTotalDiscountDollar">0</span><br>-->
+  <span>$</span><span id="ShaunovanBaseGeoTotalDiscountDollar">0</span><br> 
+  <span>$</span><span id="DunveganBaseGeoTotalDiscountDollar">0</span><br>
+  <span>$</span><span id="HRLiardBaseGeoTotalDiscountDollar">0</span><br>
+ 
+    
+  
+  <!--<span>$</span><span id="CustomFieldBaseGeoTotalPrice">0</span><br> -->
+    </div></i>
+</td>
+      <td>
+        <div style= "text-align: right;">
+        <span>$</span><span id="MontneyBaseGeoTotalPrice">0</span><br>
+        <span>$</span><span id="DuvernayBaseGeoTotalPrice">0</span><br>
+        <span>$</span><span id="CardiumBaseGeoTotalPrice">0</span><br>
+        <span>$</span><span id="VikingBaseGeoTotalPrice">0</span><br>
+        <span>$</span><span id="CANBakkenBaseGeoTotalPrice">0</span><br>
+        <span>$</span><span id="DeepBasinCretaceousBaseGeoTotalPrice">0</span><br>
+        <span>$</span><span id="ClearwaterBaseGeoTotalPrice">0</span><br>
+        <span>$</span><span id="SAGDBaseGeoTotalPrice">0</span><br>
+        <span>$</span><span id="VerticalBaseGeoTotalPrice">0</span><br>
+         <span>$</span><span id="MississippianBaseGeoTotalPrice">0</span><br>
+        <span>$</span><span id="CharlieLakeBaseGeoTotalPrice">0</span><br>
+        <span>$</span><span id="SouthWestSaskatchewanBaseGeoTotalPrice">0</span><br>
+        <span>$</span><span id="LloydOilBaseGeoTotalPrice">0</span><br>
+        <span>$</span><span id="PalliserOilBaseGeoTotalPrice">0</span><br>
+        <!--<span>$</span><span id="DevonianBaseGeoTotalPrice">0</span><br>-->
+        <span>$</span><span id="ShaunovanBaseGeoTotalPrice">0</span><br>
+        <span>$</span><span id="DunveganBaseGeoTotalPrice">0</span><br>
+        <span>$</span><span id="HRLiardBaseGeoTotalPrice">0</span><br>   
+                
+        
+        <!--<span>$</span><span id="CustomFieldBaseGeoTotalPrice">0</span><br> -->
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Single Year Subscription</th>
+      <td></td>
+      <td></td>
+
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>
+        <div style= "text-align: right;">
+          <span>$</span><span id="subtotal_datasets_price">0</span>
+        </div>
+      </td>
+      <td>
+        <div style= "text-align: right;">
+          <span id="total_discount_percent">0</span><span><i>%</i></span>
+        </div>
+      </td>
+      <td>
+        <div style= "text-align: right;">
+          <span><i>$</i></span><span id="total_discount_dollar">0</span>
+        </div>
+      </td>
+      <td>
+        <div style= "text-align: right;">
+          <span>$</span><span id="datasets_price">0</span>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><i>Custom Discount</i></th>
+      <td></td>
+      <td></td>
+        <td colspan="5" align='left'>
+          <i9>
+            <div>
+
+              <span id="suggested_custom_discount"></span><span id="suggested_dollar_amount"> </span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <input id="toggle-discount" type="checkbox" checked data-toggle="toggle" data-on="%" data-off="$" data-style="ios" data-width="11" data-height="2">
+
+          </div>
+          </i9>
+
+        </td>
+        <td></td>
+        
+        <td ><i><span id="discount_sign"></i></span><input  type="number" value="0" id="dataset_discount"/></td>
+        <td>
+          
+        <div style= "text-align: right;">
+          <i><span id="dollar_sign_price_custom_discount_dataset">$</span><span id="price_Custom_Discount_dataset">0</span></i>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Single Year Subscription Total</th>
+      <td></td>
+      <td></td>
+
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+          <td>
+        <div style= "text-align: right;">
+          <span>$</span><span id="price_SingleYearSubscription_Dataset">0</span>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <i>Multi Year Discount</i>
+    </th>
+      <td></td>
+       <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+
+             <td><span id="suggested_multi_year_discount"></span></td>
+      <td >
+        <div>
+        <span><i>%</i> </span><input type="number" value="0" id="dataset_multi_year_discount"/>
+      </div>
+    </td>
+        <td >
+        <div style= "text-align: right;">
+          <i><span id="dollar_sign_price_multi_year_discount_dataset">$</span><span id="price_MultiYearDiscountDataset">0</span></i>
+        </div>
+    </td>
+    </tr>
+    <tr class="no-bottom-border">
+      <td scope="col" style="width:245px"><i2>Research Annual Total<i2></td>
+      <td></td>
+      <td></td>
+      <td></td>
+
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>
+        <div style= "text-align: right;">
+          <i2>$</i2><i2 id="datasets_total_value">0</i2>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<br>
+<br>
+
+
+<!--Midstream Module Pricing-->
+
+
+<h3>MIDSTREAM</h3>
+
+<table class="table table" style= "width:100%;">
+<thead>
+ <tr>
+   <th style="width:12%;" scope="col"></th>
+   <th style="width:3%;"></th>
+   <th style="width:3%;"></th>
+   <th style="width:5%;"></th>
+   <th style="width:3%;"></th>
+   <th style="width:5%;"></th>
+   <th style="width:3%;"></th>
+   <th style="width:7%;"></th>
+   <th style= "width:5%;"></th>
+   <th style="width:5%;"></th>
+   <th style= "text-align: right; width:2%;"></th>
+ </tr>
+</thead>
+<tbody>
+ <tr>
+   <td>
+   <label class="form-check-label" for="checkbox_midstream1">
+     Midstream
+   </label><br>
+   <!--<label class="form-check-label" for="checkbox_midstream2">
+    Midstream2 
+  </label>-->
+  
+<!-- Paste in here -->
+ <td>
+
+
+
+   <div class="form-check">
+     <input class="form-check-input"  type="checkbox" value="195000" id="checkbox_midstream1">
+   </div>
+   <!--<div class="form-check">
+    <input class="form-check-input"  type="checkbox" value="200000" id="checkbox_midstream2">
+  </div>-->
+         
+  </td>
+<td>
+<!--Paste price for base modules here -->
+   <label class="form-check-label hidden" for="checkbox_midstream1" id="label_checkbox_midstream1">
+     $195,000
+   </label>
+   <!--<label class="form-check-label hidden" for="checkbox_midstream2" id="label_checkbox_midstream2">
+    $200,000
+  </label>-->
+  </td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  
+
+
+ 
+<td><div style= "text-align: right;">
+</div></td>
+
+</div>
+<td>
+<div style= "text-align: right;"><i>
+
+
+
+</td>
+<td>
+<div style= "text-align: right;"><i>
+
+ 
+ </div></i>
+</td>
+   <td>
+     <div style= "text-align: right;">
+     <span>$</span><span id="midstream1_undiscounted_price">0</span><br>
+    <!--<span>$</span><span id="midstream2_undiscounted_price">0</span><br>-->
+             
+          </div>
+   </td>
+ </tr>
+ <tr>
+   <th scope="row">Single Year Subscription</th>
+   <td></td>
+   <td></td>
+
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td>
+     <div style= "text-align: right;">
+      
+     </div>
+   </td>
+   <td>
+     <div style= "text-align: right;">
+       
+     </div>
+   </td>
+   <td>
+     <div style= "text-align: right;">
+     </div>
+   </td>
+   <td>
+     <div style= "text-align: right;">
+       <span>$</span><span id="midstream_undiscounted_total_price">0</span>
+     </div>
+   </td>
+ </tr>
+ <tr>
+   <th scope="row"><i>Custom Discount</i></th>
+   <td></td>
+   <td></td>
+     <td colspan="5" align='left'>
+       <i9>
+         <div>
+
+           <span id="suggested_custom_discount"></span><span id="suggested_dollar_amount"> </span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+         <input id="toggle-discount_midstream" type="checkbox" checked data-toggle="toggle" data-on="%" data-off="$" data-style="ios" data-width="11" data-height="2">
+
+       </div>
+       </i9>
+
+     </td>
+     <td></td>
+     
+     <td ><i><span id="discount_sign_midstream">% </i></span><input  type="number" value="0" id="dataset_discount_midstream"/></td>
+     
+     <td>
+       
+     <div style= "text-align: right;">
+       <i><span id="dollar_sign_midstream_custom_discount">$</span><span id="price_custom_discount_midstream">0</span></i>
+     </div>
+   </td>
+ </tr>
+ <tr>
+   <th scope="row">Single Year Subscription Total</th>
+   <td></td>
+   <td></td>
+
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+       <td>
+     <div style= "text-align: right;">
+       <span>$</span><span id="price_SingleYearSubscription_midstream">0</span>
+     </div>
+   </td>
+ </tr>
+ <tr>
+   <th scope="row">
+     <i>Multi Year Discount</i>
+ </th>
+   <td></td>
+    <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+
+          <td><span id="suggested_multi_year_discount"></span></td>
+   <td >
+     <div>
+     <span><i>%</i> </span><input type="number" value="0" id="midstream_multi_year_discount"/>
+   </div>
+ </td>
+     <td >
+     <div style= "text-align: right;">
+       <i><span id="dollar_sign_price_multi_year_discount_dataset">$</span><span id="price_MultiYearDiscountMidstream">0</span></i>
+     </div>
+ </td>
+ </tr>
+ <tr class="no-bottom-border">
+   <td scope="col" style="width:245px"><i2>Midstream Annual Total<i2></td>
+   <td></td>
+   <td></td>
+   <td></td>
+
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td>
+     <div style= "text-align: right;">
+       <i2>$</i2><i2 id="midstream_total_value">0</i2>
+     </div>
+   </td>
+ </tr>
+</tbody>
+</table>
+
+<br>
+<br>
+
+
+    <!-- TOTAL: CORE APP + DATAPROVIDER RESEARCH + MIDSTREAM-->
+
+    <h3>TOTAL</h3>
+
+<table class="table table" style="width:100%;">
+  <tbody>
+    <tr>
+      <td scope="row"><i2>CoreApp Software + DataProvider Research + Midstream<i2></td>
+      <td style= "text-align: right;"><i2>Grand Total<i2></td>
+    </tr>
+      <tr class="no-bottom-border">
+        <td> </td>
+        <td style= "text-align: right;"> <i2>$</i2><i2 id="grand_total_value">0</i2></td>
+      </tr>
+    </tbody>
+</table>
+</div>
+
+
+
+
+<!-- Number of Modules vs discount progres bar
+<h5>Multi Module Discount Range Slider</h5>
+<div class="slidecontainer">
+  <input type="range" min="0" max="25" value="0" class="slider" id="discountSliderRange">
+
+  <p>Suggested Discount Value: <span id="demo"></span></p>
+</div>
+-->
+<!--<img src="C:\Users\" alt="App Logo" width="350" height="60">-->
+</div>
+
+<!-- Number of Modules vs discount progres bar
+<h5>Multi Module Discount Range Slider</h5>
+<div class="slidecontainer">
+  <input type="range" min="0" max="25" value="0" class="slider" id="discountSliderRange">
+
+  <p>Suggested Discount Value: <span id="demo"></span></p>
+</div>
+-->
+<!--<img src="C:\Users\" alt="App Logo" width="350" height="60">-->
+</div>
+<!--
+<div>
+<button class="btn" id="tablebutton" onclick="changeOutputTableVisibility()"><i2 class="fa fa-th" ></i2></button>
+<button class="btn" id="bulbbutton" onclick="changeInternalTablesVisibility()"><i2 class="fa fa-info" ></i2></button>
+</div>
+-->
+<!--<div  id="OutputTablediv" style="height: 1800px;">
+  
+  <div>
+    br br
+   <table class="table" id="Output_table1">
+    
+    <tbody>
+      <tr>
+        <th colspan="3" style= "text-align: center; background-color: #091C30"; ><h3>CoreApp Software Subscription</h3></th>
+            </tr>
+      <tr>
+        <td class="price">
+          <input type="text" class="editabletotal" style="width: 200px; text-align: left;" value="CoreApp Services">
+      </td>
+        <td style= "text-align: right;"><textarea style= "text-align: left;" id="Site_License_Price_Description" rows="1" cols="10"></textarea><i4 id="SiteLicenceorNumberofUsersOutputTable"></i4></td>
+      <td style= "text-align: right; padding-top: 16px;"><i5>$</i5><i5 id="price_licenceOutputTable">0</i5></td>
+      </tr>
+      <tr>
+          <td></td>
+          <td>
+              <div style= "text-align: right;"><i6>Custom Discount   <i6><i6 id="Custom_DiscountOutputTable"></i6><i6>%</i6></td>
+              <td style= "text-align: right;"><i6 id="dollar_sign_price_custom_discountOutputTable">$</i6><i6 id="price_Custom_DiscountOutputTable">0</i6></td>
+          </tr>
+      <tr>
+        <td class="price">
+          <input type="text" class="editabletotal" style="width: 450px; text-align: left;" value="Single Year Subscription">
+      </td>
+          <td></td>
+        <td style= "text-align: right; padding-top: 16px;"><i5>$</i5><i5 id="price_SingleYearSubscriptionOutputTable">0</i5></td>
+      </tr>
+      <tr>
+          <td></td>
+        <td style= "text-align: left;">
+            <div style= "text-align: right;"><i6>Multi Year Discount   </i6><i6 id="MultiYearDiscountEvaSoftware_discountOutputTable"></i6><i6>%</i6></td>
+            <td style= "text-align: right;"><i6 id="dollar_sign_price_multi_year_discountOutputTable">$</i6><i6 id="price_MultiYearDiscountEvaSoftwareOutputTable">0</i6></td>
+      </tr>
+        <tr>
+          <td class="price">
+            <input type="text" class="editabletotal" style="width: 450px; text-align: left;" value="Total CoreApp Software License">
+        </td>
+            <td></td>
+          <td style= "text-align: right; padding-top: 16px;"><i5>$</i5><i5 id="TotalEvaSoftwareComponentCostOutputTable">0</i5></td>
+          </tr>
+          </tbody>
+  </table>
+  </div> --> 
+ <!--- <table class="table" id="Output_table2">
+    <tbody>
+  
+        <tr>
+            <td colspan="6" style= "text-align: center; background-color: #091C30"><h3>DataProvider Research</h3></td>
+              </tr>
+              <tr> 
+                <th class="price">Item</th>
+                <th class="price">Description</th>
+                <th class="price">Subtotal</th>
+                <th class="price">Discount (%)</th>
+                <th class="price">Discount ($)</th>
+                <th class="price">Total</th>
+            </tr>
+          
+            
+            <tr > 
+              <tr id="dynamic_table_plays2">
+              </tr>
+            </tr>
+       
+     
+          
+            
+              <tr style= "border-top-style:none;">
+              <td class="price">Total DataProvider Research Subtotal</td> 
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td class="price" style= "text-align: right;">$</i5><i5 id="datasets_priceOutputTable">0</i5></td>
+              
+        
+        </tr>
+              <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+           
+              <td aalign='right'>
+                <div style= "text-align: right;"><i6>Custom Discount  <i6 id="dataset_discountOutputTable"></i6><i6><span id= discount_sign_OutputTable></i6></i6></div></td>
+                <td style= "text-align: right;"><i6 id="dollar_sign_price_custom_discount_datasetOutputTable">$</i6><i6 id="price_Custom_Discount_datasetOutputTable">0</i6></td>
+              </tr>
+              <tr>
+                <td class="price">Total DataProvider Research Single Year</td>
+                <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td style= "text-align: right;"><i4>$</i4><i4 id="price_SingleYearSubscription_DatasetOutputTable">0</i4></td>
+              
+              </tr>
+              <tr>             
+            
+               <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+                <td aalign='right'>
+                  <div style= "text-align: right;"><i6>Multi Year Discount <i6><i6 id="dataset_multi_year_discountOutputTable"></i6><i6>$</i6></td>
+                  <td style= "text-align: right;"><i6 id="dollar_sign_price_multi_year_discount_datasetOutputTable">$</i6><i6 id="price_MultiYearDiscountDatasetOutputTable">0</i6></td>
+                
+           </tr>
+              <td class="price">Total DataProvider Research</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td style= "text-align: right;"><i5>$</i5><i5 id="datasets_total_valueOutputTable">0</i5></td>
+                    </tr> 
+
+                    </tbody>
+</table>
+
+
+-->
+
+<!--<table class="table" id="Output_table2">
+  <tbody>
+
+        <tr>
+          <td colspan="6" style= "text-align: center; background-color: #091C30"><h3>DataProvider Research</h3></td>
+        </tr>
+        
+      </tbody>
+    </table>         
+    
+  
+
+
+  <div style= "text-align: left; background-color: #ffffff" id="dynamic_table_plays"></div>
+
+  <table class="table" id="Output_table4">
+    <tbody>
+      <tr>
+        <td class="price">
+          <input type="text" class="editabletotal" style="width: 450px; text-align: left;" value="DataProvider Research Subtotal">
+      </td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+          <td class="price" style= "text-align: right;">$</i5><i5 id="datasets_priceOutputTable">0</i5></td>
+      </tr>
+      <tr>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+   
+      <td aalign='right'>
+        <div style= "text-align: right;"><i6>Custom Discount  <i6 id="dataset_discountOutputTable"></i6><i6><span id= discount_sign_OutputTable></i6></i6></div></td>
+        <td style= "text-align: right;"><i6 id="dollar_sign_price_custom_discount_datasetOutputTable">$</i6><i6 id="price_Custom_Discount_datasetOutputTable">0</i6></td>
+      </tr>
+      <tr>
+        <tr>
+          <td class="price">
+            <input type="text" class="editabletotal" style="width: 450px; text-align: left;" value="DataProvider Research Subtotal">
+        </td>
+                <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td class="price" style= "text-align: right; padding-top: 16px;"><i4>$</i4><i4 id="price_SingleYearSubscription_DatasetOutputTable">0</i4></td>
+      
+      </tr>
+      <tr>             
+    
+       <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+        <td aalign='right'>
+          <div style= "text-align: right; padding-top: 16px;"><i6>Multi Year Discount </i6><i6 id="percent_MultiYearDiscountPercentOutputTable"></i6><i6>%</i6></td>
+          <td style= "text-align: right; padding-top: 16px;"><i6 id="dollar_sign_price_multi_year_discount_datasetOutputTable">$</i6><i6 id="price_MultiYearDiscountDatasetOutputTable">0</i6></td>
+        
+   </tr>
+   <td class="price">
+    <input type="text" class="editabletotal" style="width: 450px; text-align: left;" value="Total DataProvider Research">
+</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td style= "text-align: right; padding-top: 16px;"><i5>$</i5><i5 id="datasets_total_valueOutputTable">0</i5></td>
+            </tr> 
+
+            </tbody>
+</table>
+  
+
+  
+<table class="table" id="Output_table3">
+  <tbody>
+    <tr>
+      <td colspan="6" style= "text-align: center; background-color: #091C30"><h3>Total</h3></td>
+        </tr> 
+                  <tr>
+              <td class="price">
+                <input type="text" class="editabletotal" style="width: 600px; text-align: left;" value="Total CoreApp Subscription + DataProvider Research (excluding GST)">
+            </td>
+                <td></td>
+              <td style= "text-align: right; padding-top: 16px;"><i5>$</i5><i5 id="grand_total_value_single_yearOutputTable">0</i5></td>
+                  </tr> 
+                                </tbody>
+</table>
+
+<table class="table" id="Output_table6">
+  <tbody>
+    <tr>
+      <td colspan="6" style= "text-align: center; background-color: #091C30"><h3>Total</h3></td>
+        </tr> 
+                  <tr>
+              <td class="price">
+                <input type="text" class="editabletotal" style="width: 450px; text-align: left;" value="Annual Cost 1 Yr Contract">
+            </td>
+                <td></td>
+              <td style= "text-align: right; padding-top: 16px;"><i5>$</i5><i5 id="Annual_Cost_1_Year_Contract">0</i5></td>
+                  </tr> 
+                  
+              <tr>
+                  <td></td>
+                <td aalign='right'>                                                         
+                    <div style= "text-align: right;"><i6>Multi Year Discount </i6><i6 id="percent_TotalMultiYearDiscountPercentOutputTable"></i6><i6>%</i6></td>
+                    <td style= "text-align: right; padding-top: 16px;"><i6 id="">$</i6><i6 id="price_TotalMultiYearDiscountOutputTable">0</i6></td>
+                </tr>
+                               
+                  <tr>
+                    <td class="price">
+                      <input type="text" class="editabletotal" style="width: 450px; text-align: left;" value="Annual Cost 3 Yr Contract">
+                  </td>
+                    <td></td>
+                    <td style= "text-align: right; padding-top: 16px;"><i5>$</i5><i5 id="grand_total_valueOutputTable">0</i5></td>
+                    </tr>
+</tbody>
+</table>
+</div>-->
+
+<div id="background-img" class="background-img" ></div>
+  </body>
+
+</html>
+

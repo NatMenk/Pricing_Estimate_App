@@ -1,0 +1,586 @@
+
+h1 {
+  color: white;
+}
+
+h2 {
+
+color: rgb(255,82,82);
+font-size:mlarge;
+
+}
+
+
+td, th {
+  color: white;
+  font-weight: normal;
+}
+
+i {
+  color: rgb(52,183,166);
+  font-weight: normal;
+}
+
+i2 {
+  color: rgb(255,82,82);
+}
+
+i4 {
+  color: black;
+}
+
+i5 {
+color: black;
+font-weight: bold
+}
+
+i6 {
+  color: rgb(255,82,82);
+  font-style: italic;
+}
+
+i7 {
+color: white;
+font-size:medium;
+}
+
+i8 {
+  color: rgb(255,82,82);
+  font-size:large;
+  font-style: normal;
+  }
+
+
+i9 {
+  color: rgb(211,211,211);
+  font-style: italic;
+  font-size: small;
+  text-align: right;
+}
+
+
+
+b {
+color: rgb(255,82,82);
+}
+
+
+.background-img{
+    width:100%;
+    height:100px;
+    width:170px;
+    position: absolute;
+    left: 10px;
+    top: 5px;
+    }
+
+.offsetleft {
+
+  position: relative;
+  left: 130px;
+}
+
+.position-absolute {
+  left: 435px;
+  top: 0px;
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+body {
+  background-color:#091C30;
+  font-family: 'Helvetica', sans-serif; 
+
+}
+
+div {
+  color: white;
+}
+
+input {
+  width: 10%;
+  border-color: rgb(200,200,200);
+  border-style: solid;
+  border-radius: 5px;
+  border-width: thin;
+  background-color: #091C30;
+  color: rgb(200,200,200);
+  }
+
+
+.form-check-input {
+  background-color:#34B7A6;
+
+}
+
+.form-check {
+  margin-bottom:0.005rem;
+}
+
+.smallerinput {
+  width: 50%;
+  padding: 1px 2px;
+
+   }
+.preference {
+  display: flex;
+  width: 60%;
+    padding: 5px 5px;
+    }
+#dvContainer {
+  position: relative;
+  margin-left: 13%;
+
+  }
+
+.buttonBackground {
+  background-color: rgb(35,126,134);
+  border-color: transparent;
+
+}
+.row-heading
+{
+  font-size:1.2rem;
+  font-weight:bold;
+  margin-top: 1px;
+}
+.total
+{
+  font-size:1.3rem;
+  font-weight:bold;
+ 
+}
+.total-val
+{
+  font-size:1.3rem;
+  border:
+}
+#btnExport
+  {
+  width: 200px;
+  }
+
+.mediumWidth
+  {
+  width: 60%;
+  }
+.qty
+  {
+  width: 30%;
+  border-color: rgb(200,200,200);
+  background-color: #091C30;
+  border-style: solid;
+  border-radius: 5px;
+  border-width: thin;
+  color: rgb(200,200,200);
+  }
+
+.smallWidth
+  {
+  width:10%;
+  }
+
+#licence_discount
+  {
+    width: 30%;
+    color: #34B7A6;
+  }
+#price_years
+{
+width: 30%;
+}
+#dataset_discount {
+  width: 70px;
+  height: 34px;
+  border-color: white;
+  border-style: solid;
+  border-radius: 5px;
+  border-width: thin;
+  background-color: #091C30;
+  color: #34B7A6;
+  }
+
+  #dataset_discount_midstream {
+    width: 70px;
+    height: 34px;
+    border-color: white;
+    border-style: solid;
+    border-radius: 5px;
+    border-width: thin;
+    background-color: #091C30;
+    color: #34B7A6;
+    }
+  #years_discount
+{
+width: 30%;
+}
+#price_dataset
+{
+width: 40%;
+}
+#price_licence
+{
+width: 40%;
+}
+#price_number_of_years
+{
+width: 40%;
+}
+#number_of_years_discount
+{
+width: 30%;
+}
+#Custom_Discount {
+  width:15%;
+  color: #34B7A6;
+}
+#number_of_users {
+  width:15%;
+  color: rgb(200,200,200);
+}
+#MultiYearDiscountEvaSoftware_discount{
+  width:15%;
+  color: #34B7A6;
+}
+.column {
+  float: left;
+    }
+
+#Custom_Discount_Site_Licence{
+  width: 10%;
+  color: #34B7A6;
+}
+
+#MultiYearDiscountEvaSoftware_discountSiteLicence {
+  width: 10%;
+  color: #34B7A6;
+}
+
+
+#dataset_multi_year_discount {
+  color: #34B7A6;
+  width: 67px;
+}
+
+
+#midstream_multi_year_discount {
+  color: #34B7A6;
+  width: 67px;
+}
+
+#SiteLicencePricingTable {
+  position: absolute;
+  left: 0px;
+  top: 250px;
+}
+
+
+tr.no-bottom-border td  {
+  border-bottom: none;
+}
+
+textarea {
+  border-color: transparent;
+  background-color: transparent;
+  border-style: solid;
+  border-radius: 5px;
+  border-width: thin;
+  color: black;
+}
+#list_of_chosen_datasets {
+  border-color: transparent;
+  background-color: transparent;
+  border-style: transaparent;
+  border-width: thin;
+  color: black;
+  font-weight: normal;
+  font-size: 1rem;
+  font-family: 'Helvetica', sans-serif;
+}
+
+
+#list_of_chosen_datasets_prices {
+  border-color: transparent;
+  background-color: transparent;
+  border-style: transaparent;
+  border-width: thin;
+  color: black;
+  font-weight: normal;
+  font-size: 1rem;
+  font-family: Arial, sans-serif;;
+  float: right;
+}
+
+#Site_License_Price_Description {
+  border-color: transparent;
+  background-color: transparent;
+  border-style: transaparent;
+  border-width:0cm;
+  color:  rgb(255,82,82);
+  font-weight: normal;
+  font-style: italic;
+  font-size: 1rem;
+  font-family: 'Helvetica', sans-serif;
+  float: right;
+
+}
+
+
+.btn {
+  background-color: transparent;
+  border-color: transparent;
+  color: #34B7A6;
+  font-size: 16px;
+  font-weight: bold;
+  cursor:grabbing;
+
+}
+
+#Output_table1 
+  {
+  
+    width: 50%; /* Adjusted width */
+    margin: 20px auto;
+    border-collapse: collapse;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #fff;
+}
+
+#internal_table1 {
+  width: 950px;
+  position: absolute;
+  margin-left: 20%;
+  margin-top: 5%;
+}
+
+#div1 {
+
+ background-color: white;
+ width: inherit;
+}
+
+#OutputTablediv {
+
+ background-color: white;
+ height:100%;
+ width: 100%;
+
+
+}
+
+
+
+.toggle.ios, .toggle-on.ios, .toggle-off.ios  {
+   border-radius: 20px;
+   background-color: transparent;
+   border-color: white;
+   border-width: thin;
+   color: white;
+
+     }
+
+ .toggle.ios .toggle-handle {
+   border-radius: 60px;
+   background-color: #34B7A6;
+ }
+
+
+
+
+/* slider css */
+.slidecontainer {
+  width: 50%;
+}
+
+.slider {
+  width: 78%;
+  height: 5px;
+  border-radius: 5px;
+  background: white;
+  outline: none;
+  opacity: 1;
+  -webkit-transition: .2s;
+  transition: opacity .2s;
+}
+
+.slider:hover {
+  opacity: 1;
+}
+
+.slider::-webkit-slider-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #34B7A6;
+  cursor: pointer;
+}
+
+.slider::-moz-range-thumb {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: rgb(255,82,82);
+  cursor: pointer;
+}
+
+#Output_table2
+{
+  
+  width: 50%; /* Adjusted width */
+  margin: 20px auto;
+  border-collapse: collapse;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border-radius: 12px;
+  border-bottom-left-radius: 0%;
+  border-bottom-right-radius: 0;
+  background-color: white;
+}
+
+
+#total_discount_percent
+{
+
+  color: #34B7A6;
+  font-style: italic;
+}
+
+
+#total_discount_dollar
+{
+
+  color: #34B7A6;
+  font-style: italic;
+}
+
+
+
+
+
+
+
+#Output_table3
+
+{  
+  width: 50%; /* Adjusted width */
+  margin: 20px auto;
+  border-collapse: collapse;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #fff;
+}
+
+.editable {
+  border: 1px solid 	#FFFFFF; /* Same color as the table */
+  width: calc(100% - 22px); /* Adjusted width to consider border and padding */
+  box-sizing: border-box;
+  background-color: 	#FFFFFF; /* Same color as the table */
+  padding: 10px;
+  padding-right: 0%;
+  text-align: left;
+  color:#091C30
+  
+}
+
+.discount {
+  color: #FF5252;
+  width: 30%; /* Narrowed width for better display in the column */
+  box-sizing:border-box;
+  background-color: 	#FFFFFF; /* Same color as the table */
+  padding: 5px;
+  font-style: italic;
+  border: none; /* Removed border */
+}
+
+.price {
+  color: #091C30;
+  font-weight: bold;
+  
+
+}
+
+.editabletotal {
+  border: 1px solid 	#FFFFFF; /* Same color as the table */
+  
+  box-sizing:inherit;
+  background-color: 	#FFFFFF; /* Same color as the table */
+  padding: 5px;
+  color:#091C30;
+  font-weight: bold;
+  text-align: left;
+}
+
+
+
+#dynamic_table_plays {
+  position: relative;
+  margin-left: 25%;
+  margin-right: 25%;
+  border-collapse: collapse;
+  overflow: hidden;
+  background-color: #fff;
+  
+}
+
+#Output_table4 {
+  width: 50%; /* Adjusted width */
+  margin-left: 25%;
+  margin-right: 25%;
+  border-collapse: collapse;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border-radius: 12px;
+  border-top-left-radius: 0%;
+  border-top-right-radius: 0%;
+  background-color: #fff;
+}
+
+
+#Output_table6 {
+  width: 50%; /* Adjusted width */
+  margin-left: 25%;
+  margin-right: 25%;
+  border-collapse: collapse;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border-radius: 12px;
+  
+  background-color: #fff;
+
+
+
+
+}
+
+.list-group-item {
+
+  padding-right:3px ;
+  padding-left: 3px;
+  display: flex;
+  justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 0px;
+    padding-bottom: 0%; 
+    padding-top: 0%;
+    margin-top: 0px;
+     
+
+}
+
+
+
+  
+
+
+
+
+
+
+
